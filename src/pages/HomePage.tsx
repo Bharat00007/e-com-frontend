@@ -7,10 +7,10 @@ import { CircularLoader } from '../components/ui/CircularLoader';
 import { PageTransitionLoader } from '../components/ui/PageTransitionLoader';
 
 const DEFAULT_CAT_LITTER_R2_IMG =
-    'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/clumping-cat-litter/main.jpg';
+    'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/clumping-cat-litter/main-v2.jpg';
 
 const DEFAULT_DOG_SHAMPOO_R2_IMG =
-    'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/soft-silky-dog-shampoo/main.jpg';
+    'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/soft-silky-dog-shampoo/main-v2.jpg';
 
 const CAT_PLANS: Record<string, { title: string; detail: string }> = {
     '1': { title: 'Suggested plan for 1 cat', detail: '5 kg every 4 weeks' },
@@ -45,6 +45,9 @@ export const HomePage: React.FC = () => {
     const bundleShampoo = purchasableProducts.find((p) => p.slug === 'soft-silky-dog-shampoo') ?? purchasableProducts[1];
     const catLitterProductImg = bundleLitter?.image || DEFAULT_CAT_LITTER_R2_IMG;
     const dogShampooProductImg = bundleShampoo?.image || DEFAULT_DOG_SHAMPOO_R2_IMG;
+    const threeInOneShampooImg =
+        products.find((p) => p.slug === '3-in-1-shampoo')?.image ||
+        'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/3-in-1-shampoo/main.jpg';
 
     const handleQuickAdd = async (productId: string) => {
         const product = products.find((p) => p.id === productId);
@@ -301,12 +304,12 @@ export const HomePage: React.FC = () => {
                                 </span>
                                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden my-1.5 border border-white shrink-0">
                                     <img
-                                        alt="Soft & Silky Shampoo for Dogs"
+                                        alt="3 IN 1 SHAMPOO"
                                         className="w-full h-full object-cover object-center scale-[1.15] group-hover:scale-[1.2] transition-transform duration-200"
                                         decoding="async"
                                         height={80}
                                         loading="lazy"
-                                        src={dogShampooProductImg}
+                                        src={threeInOneShampooImg}
                                         width={80}
                                     />
                                 </div>
