@@ -6,20 +6,11 @@ import { useStore } from '../context/StoreContext';
 import { CircularLoader } from '../components/ui/CircularLoader';
 import { PageTransitionLoader } from '../components/ui/PageTransitionLoader';
 
-const HERO_CAT_IMG =
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuAzYHrtCA7SatHmLQTLXUbR-F5BlO2xockuhdaHj4F0gwjXiyyNMaJeOiZ5Fw0a-TjodJuQEVXFT4gzZTg0D4Kg5QRajr5VoXbeTDZQnEqaU0E72AJfb7ZPWwREK3vKTZIlTEviTaPlodoB5UD5CH2EPkaUlXXzwIQfWLjSlrhHmaAbEqd6oHreI4pMaoFAM4gTlHE_TyuP9nsaaFbynjoT0iPN_ktnkcvjYFD31Mz0';
+const DEFAULT_CAT_LITTER_R2_IMG =
+    'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/clumping-cat-litter/main.jpg';
 
-const HERO_DOG_IMG =
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBLCNpBbf884EHhAjOTtd0V6MFAkNB08iULIr4ZTmjZnQo9ZNEvyM1Z6gbVXz5iDfzOAwg_6e7mXemqK50QOd_peMvTv6u0JOvsSpkbWRaZNyJ-bOCWj6uZsf3i0jdXy3BNena-UILk3aLY3vmYAM8_nEj4d6dJcKdvPyTRUZTe4BWPTEHxHPvggF3q-tG1Jxa1qJvCbC5HX9PfCjkIVR1NpQg-Q1wsrN7s4GTDNUe3';
-
-const CAT_CARD_IMG =
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBCpj3fKZoORAwDMOkPBVnT9k6WIor7uKTqikCRyHuRa3gEyC8ICIyMBh7-_TnOoO-y0bVnwIeHmqPZQnY6Rt2OhHvO_M9xcTWRANyVPu-doweCGH87__VxT0mI6cFWyKyXmfuawAdzNGW4jk1jzrCt3jahoA5vciXwROUJK89hRpM9RZh_Mf1ZlP0KKyzN1MIWv6LiHDQVyk7JkuRTwp-T97tD1qyuC-wTyBg_SAbX';
-
-const DOG_CARD_IMG =
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuDeaTu-gn20a9p3uYogunFlspH2C67NuOnUA2eLbvFCAeps8-3zehILS0PcZ_80NYUhTizdEE4PJ0x2mCVtM-chXWezMJ9GjLFx4BqSGGik8zCl-MhrpuJRA5_VSqTqB--OwPAuOgBNFI7QMXR-uKNasb5rIlsCAjNM5hN35oGLRwC68_3u-qoanWJjNxZcK7z1Vsgui0vxZvHPi5AmCAJNMi8ayWzyPxRBWG_HA27d';
-
-const OUR_STORY_IMG =
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuDDEKzsxcbAmnmjN0ULCV4OLxZViM6l0H5hT3VzH_R0w94ISSd2dLz3Phr8lmrdNoLGgIZt4FSsgulOM1IIJRIlnYio-cw2YDjehPm5oIBQ1Ug4evRQ8cCLNOxgNQtsEiVd3JwcKhO5j_qzwAuox0MZyiIBvLMPhSbis2aio2fxRE6RIhZZl4FU1ccj6lJtQKdQ9mHA-ejva4wsPbKTM45JHo_dvpFea9qUnHqk15z5';
+const DEFAULT_DOG_SHAMPOO_R2_IMG =
+    'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/soft-silky-dog-shampoo/main.jpg';
 
 const CAT_PLANS: Record<string, { title: string; detail: string }> = {
     '1': { title: 'Suggested plan for 1 cat', detail: '5 kg every 4 weeks' },
@@ -52,6 +43,8 @@ export const HomePage: React.FC = () => {
     const purchasableProducts = products.filter((p) => !p.isComingSoon);
     const bundleLitter = purchasableProducts.find((p) => p.slug === 'clumping-cat-litter') ?? purchasableProducts[0];
     const bundleShampoo = purchasableProducts.find((p) => p.slug === 'soft-silky-dog-shampoo') ?? purchasableProducts[1];
+    const catLitterProductImg = bundleLitter?.image || DEFAULT_CAT_LITTER_R2_IMG;
+    const dogShampooProductImg = bundleShampoo?.image || DEFAULT_DOG_SHAMPOO_R2_IMG;
 
     const handleQuickAdd = async (productId: string) => {
         const product = products.find((p) => p.id === productId);
@@ -138,12 +131,12 @@ export const HomePage: React.FC = () => {
                                         </span>
                                         <div className="w-24 h-24 sm:w-36 sm:h-36 rounded-full overflow-hidden my-1 sm:my-2 border-2 sm:border-4 border-white shadow-inner bg-amber-50">
                                             <img
-                                                alt="Fluffy domestic cat"
-                                                className="w-full h-full object-cover object-top"
+                                                alt="Clumping Cat Litter with Activated Carbon"
+                                                className="w-full h-full object-cover object-center scale-[1.15]"
                                                 decoding="async"
                                                 fetchPriority="high"
                                                 height={144}
-                                                src={HERO_CAT_IMG}
+                                                src={catLitterProductImg}
                                                 width={144}
                                             />
                                         </div>
@@ -169,12 +162,12 @@ export const HomePage: React.FC = () => {
                                         </span>
                                         <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden my-1.5 sm:my-2 border-2 border-amber-500/30">
                                             <img
-                                                alt="Golden Retriever puppy"
-                                                className="w-full h-full object-cover object-center"
+                                                alt="Soft & Silky Shampoo for Dogs"
+                                                className="w-full h-full object-cover object-center scale-[1.15]"
                                                 decoding="async"
                                                 fetchPriority="high"
                                                 height={56}
-                                                src={HERO_DOG_IMG}
+                                                src={dogShampooProductImg}
                                                 width={56}
                                             />
                                         </div>
@@ -251,15 +244,17 @@ export const HomePage: React.FC = () => {
                                 <span className="text-[8px] sm:text-[9px] font-bold text-[#104332] uppercase tracking-wider">
                                     Cat Litter
                                 </span>
-                                <img
-                                    alt="Cat Litter bag"
-                                    className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-full my-1.5 border border-white group-hover:scale-105 transition-transform duration-200"
-                                    decoding="async"
-                                    height={80}
-                                    loading="lazy"
-                                    src={CAT_CARD_IMG}
-                                    width={80}
-                                />
+                                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden my-1.5 border border-white shrink-0">
+                                    <img
+                                        alt="Clumping Cat Litter with Activated Carbon"
+                                        className="w-full h-full object-cover object-center scale-[1.15] group-hover:scale-[1.2] transition-transform duration-200"
+                                        decoding="async"
+                                        height={80}
+                                        loading="lazy"
+                                        src={catLitterProductImg}
+                                        width={80}
+                                    />
+                                </div>
                                 <span className="text-[8px] sm:text-[9px] text-neutral-500 font-medium">
                                     Bentonite 5kg
                                 </span>
@@ -290,15 +285,17 @@ export const HomePage: React.FC = () => {
                                 <span className="text-[8px] sm:text-[9px] font-bold text-amber-900 uppercase tracking-wider">
                                     Dog Care
                                 </span>
-                                <img
-                                    alt="Dog Shampoo bottle"
-                                    className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-full my-1.5 border border-white group-hover:scale-105 transition-transform duration-200"
-                                    decoding="async"
-                                    height={80}
-                                    loading="lazy"
-                                    src={DOG_CARD_IMG}
-                                    width={80}
-                                />
+                                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden my-1.5 border border-white shrink-0">
+                                    <img
+                                        alt="Soft & Silky Shampoo for Dogs"
+                                        className="w-full h-full object-cover object-center scale-[1.15] group-hover:scale-[1.2] transition-transform duration-200"
+                                        decoding="async"
+                                        height={80}
+                                        loading="lazy"
+                                        src={dogShampooProductImg}
+                                        width={80}
+                                    />
+                                </div>
                                 <span className="text-[8px] sm:text-[9px] text-neutral-500 font-medium">
                                     Shampoo 200ml
                                 </span>
@@ -639,15 +636,17 @@ export const HomePage: React.FC = () => {
                                     <span className="bg-[#104332] text-[#86efac] text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider mb-2">
                                         CAT LITTER
                                     </span>
-                                    <img
-                                        alt="Cat portrait packaging"
-                                        className="w-32 h-32 sm:w-40 sm:h-40 object-cover rounded-full my-2 border-4 border-white shadow-md"
-                                        decoding="async"
-                                        height={160}
-                                        loading="lazy"
-                                        src={OUR_STORY_IMG}
-                                        width={160}
-                                    />
+                                    <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden my-2 border-4 border-white shadow-md shrink-0">
+                                        <img
+                                            alt="Clumping Cat Litter with Activated Carbon"
+                                            className="w-full h-full object-cover object-center scale-[1.15]"
+                                            decoding="async"
+                                            height={160}
+                                            loading="lazy"
+                                            src={catLitterProductImg}
+                                            width={160}
+                                        />
+                                    </div>
                                     <span className="text-[11px] font-bold text-neutral-700 mt-2">
                                         Bentonite · Activated Carbon
                                     </span>
