@@ -1,5 +1,6 @@
-export type PetCategory = 'cats' | 'dogs' | 'both';
-export type ProductCategory = 'cat-litter' | 'grooming' | 'home-care';
+export type PetCategory = 'cats' | 'dogs' | 'both' | null;
+export type ProductCategory = 'cat-litter' | 'grooming' | 'home-care' | string;
+export type ProductStatus = 'DRAFT' | 'ACTIVE' | 'COMING_SOON' | 'ARCHIVED';
 
 export interface ProductVariant {
   id: string;
@@ -25,7 +26,12 @@ export interface Product {
   description: string;
   petCategory: PetCategory;
   category: ProductCategory;
-  price: number;
+  categorySlug?: string;
+  categoryName?: string;
+  status?: ProductStatus;
+  isComingSoon?: boolean;
+  isPurchasable?: boolean;
+  price: number | null;
   originalPrice?: number;
   unitLabel: string;
   defaultVariantId: string;

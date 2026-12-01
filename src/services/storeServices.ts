@@ -78,8 +78,8 @@ export const authService = {
 
 export const productService = {
   getAll: (params?: Record<string, string>) => {
-    const qs = params ? `?${new URLSearchParams(params).toString()}` : '';
-    return apiRequest<unknown[]>(`/products${qs}`);
+    const query = new URLSearchParams({ limit: '100', ...(params || {}) });
+    return apiRequest<unknown[]>(`/products?${query.toString()}`);
   },
   getBySlug: (slug: string) => apiRequest<unknown>(`/products/${slug}`),
   getFeatured: () => apiRequest<unknown[]>('/products/featured'),
@@ -328,35 +328,6 @@ export const wishlistService = {
     apiRequest<{ mergedCount: number; productIds: string[] }>('/wishlist/merge', {
       method: 'POST',
       body: JSON.stringify({ productIds }),
-    }),
-};
-
-export const adminOrderService = {
-  listOrders: () => apiRequest<unknown[]>('/admin/orders'),
-  getOrder: (id: string) => apiRequest<unknown>(`/admin/orders/${id}`),
-  updateStatus: (
-    id: string,
-    body: {
-      status: string;
-      note?: string;
-      carrier?: string;
-      trackingNumber?: string;
-      carrierTrackingUrl?: string;
-      estimatedDelivery?: string;
-      paymentStatus?: string;
-    }
-  ) =>
-    apiRequest<unknown>(`/admin/orders/${id}/status`, {
-      method: 'PATCH',
-      body: JSON.stringify(body),
-    }),
-  login: (body: { email: string; password: string }) =>
-    apiRequest<{
-      token: string;
-      admin: { id: string; fullName: string; email: string; role: string };
-    }>('/auth/admin/login', {
-      method: 'POST',
-      body: JSON.stringify(body),
     }),
 };
 

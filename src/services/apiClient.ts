@@ -145,12 +145,6 @@ export async function apiRequest<T>(
     await ensureCsrfToken();
   }
 
-  // Only send admin Bearer header for explicit `/admin` API calls; customer sessions rely strictly on HttpOnly cookies
-  const adminToken =
-    typeof window !== 'undefined' && path.startsWith('/admin')
-      ? localStorage.getItem('sniff_co_admin_token')
-      : null;
-
   const controller = new AbortController();
   const timeoutHandle = setTimeout(() => controller.abort(), timeoutMs);
   const onExternalAbort = () => controller.abort();
@@ -174,7 +168,6 @@ export async function apiRequest<T>(
       headers: {
         'Content-Type': 'application/json',
         ...(inMemoryCsrfToken ? { 'x-csrf-token': inMemoryCsrfToken } : {}),
-        ...(adminToken ? { Authorization: `Bearer ${adminToken}` } : {}),
         ...(fetchOptions.headers ?? {}),
       },
     });

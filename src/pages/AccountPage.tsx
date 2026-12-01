@@ -943,7 +943,9 @@ export const AccountPage: React.FC = () => {
                                 </p>
                                 <div className="flex items-center justify-between mt-2">
                                   <span className="text-title-sm text-primary font-bold">
-                                    ₹{p.price.toLocaleString('en-IN')}
+                                    {p.isComingSoon || p.price == null
+                                      ? 'Coming Soon'
+                                      : `₹${p.price.toLocaleString('en-IN')}`}
                                   </span>
                                   <span className="text-[11px] text-outline">{p.unitLabel}</span>
                                 </div>

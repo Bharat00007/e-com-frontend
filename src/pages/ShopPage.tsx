@@ -19,7 +19,7 @@ export const ShopPage: React.FC = () => {
         dual: false,
     });
     const [selectedSize, setSelectedSize] = useState<string | null>(null);
-    const [maxPrice, setMaxPrice] = useState<number>(1200);
+    const [maxPrice, setMaxPrice] = useState<number>(3000);
     const [selectedFeatures, setSelectedFeatures] = useState<string[]>([]);
     const [litterPackVariant, setLitterPackVariant] = useState<'5 kg' | '10 kg'>('5 kg');
     const [pincode, setPincode] = useState('');
@@ -77,7 +77,7 @@ export const ShopPage: React.FC = () => {
         setSearchParams({});
         setPetFilter({ cats: true, dogs: true, dual: false });
         setSelectedSize(null);
-        setMaxPrice(1200);
+        setMaxPrice(3000);
         setSelectedFeatures([]);
     };
 
@@ -89,9 +89,21 @@ export const ShopPage: React.FC = () => {
         } else if (activeCategory === 'dogs') {
             list = list.filter((p) => p.petCategory === 'dogs' || p.petCategory === 'both');
         } else if (activeCategory === 'cat-litter') {
-            list = list.filter((p) => p.category === 'cat-litter');
+            list = list.filter(
+                (p) =>
+                    p.category === 'cat-litter' ||
+                    (p.categorySlug && p.categorySlug.includes('litter'))
+            );
         } else if (activeCategory === 'grooming') {
-            list = list.filter((p) => p.category === 'grooming' || p.category === 'home-care');
+            list = list.filter(
+                (p) =>
+                    p.category === 'grooming' ||
+                    p.category === 'home-care' ||
+                    (p.categorySlug &&
+                        (p.categorySlug.includes('groom') ||
+                            p.categorySlug.includes('care') ||
+                            p.categorySlug.includes('home')))
+            );
         }
 
         if (petFilter.dual) {
@@ -100,7 +112,8 @@ export const ShopPage: React.FC = () => {
             list = list.filter((p) => {
                 if (p.petCategory === 'cats') return petFilter.cats;
                 if (p.petCategory === 'dogs') return petFilter.dogs;
-                return petFilter.cats || petFilter.dogs;
+                if (p.petCategory === 'both') return petFilter.cats || petFilter.dogs;
+                return petFilter.cats && petFilter.dogs;
             });
         }
 
@@ -108,16 +121,16 @@ export const ShopPage: React.FC = () => {
             list = list.filter((p) => p.unitLabel.toLowerCase() === selectedSize.toLowerCase());
         }
 
-        list = list.filter((p) => p.price <= maxPrice);
+        list = list.filter((p) => p.isComingSoon || p.price === null || p.price <= maxPrice);
 
         if (selectedFeatures.length > 0) {
             list = list.filter((p) => selectedFeatures.every((f) => p.features.includes(f)));
         }
 
         if (sortBy === 'Price: Low to High') {
-            list.sort((a, b) => a.price - b.price);
+            list.sort((a, b) => (a.price ?? Number.MAX_SAFE_INTEGER) - (b.price ?? Number.MAX_SAFE_INTEGER));
         } else if (sortBy === 'Price: High to Low') {
-            list.sort((a, b) => b.price - a.price);
+            list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
         } else if (sortBy === 'Bestsellers') {
             list.sort((a, b) => b.reviewCount - a.reviewCount);
         }
@@ -478,29 +491,31 @@ export const ShopPage: React.FC = () => {
                                                             {product.name}
                                                         </h3>
                                                     </Link>
-                                                    <div className="flex items-center gap-1.5 text-on-surface text-body-sm mt-0.5">
-                                                        <div className="flex items-center text-[#d97706]">
-                                                            {[1, 2, 3, 4].map((star) => (
+                                                    {!product.isComingSoon && (
+                                                        <div className="flex items-center gap-1.5 text-on-surface text-body-sm mt-0.5">
+                                                            <div className="flex items-center text-[#d97706]">
+                                                                {[1, 2, 3, 4].map((star) => (
+                                                                    <span
+                                                                        key={star}
+                                                                        className="material-symbols-outlined text-[16px]"
+                                                                        style={{ fontVariationSettings: "'FILL' 1" }}
+                                                                    >
+                                                                        star
+                                                                    </span>
+                                                                ))}
                                                                 <span
-                                                                    key={star}
                                                                     className="material-symbols-outlined text-[16px]"
                                                                     style={{ fontVariationSettings: "'FILL' 1" }}
                                                                 >
-                                                                    star
+                                                                    {product.rating >= 4.9 ? 'star' : 'star_half'}
                                                                 </span>
-                                                            ))}
-                                                            <span
-                                                                className="material-symbols-outlined text-[16px]"
-                                                                style={{ fontVariationSettings: "'FILL' 1" }}
-                                                            >
-                                                                {product.rating >= 4.9 ? 'star' : 'star_half'}
+                                                            </div>
+                                                            <span className="text-label-md font-bold">{product.rating}</span>
+                                                            <span className="text-secondary text-body-sm">
+                                                                ({product.reviewCount} reviews)
                                                             </span>
                                                         </div>
-                                                        <span className="text-label-md font-bold">{product.rating}</span>
-                                                        <span className="text-secondary text-body-sm">
-                                                            ({product.reviewCount} reviews)
-                                                        </span>
-                                                    </div>
+                                                    )}
 
                                                     {isFirstLitter ? (
                                                         <div className="flex items-center gap-2 pt-2">
@@ -528,51 +543,70 @@ export const ShopPage: React.FC = () => {
                                             </div>
 
                                             <div className="pt-4 mt-2 flex items-center justify-between border-t border-surface-container">
-                                                <div>
-                                                    <span className="text-headline-sm font-bold text-on-surface">
-                                                        ₹{displayPrice.toLocaleString('en-IN')}
-                                                    </span>
-                                                    <span className="block text-label-sm text-outline">
-                                                        {product.slug === 'clumping-cat-litter-10kg'
-                                                            ? '₹120 / kg'
-                                                            : 'Incl. of all taxes'}
-                                                    </span>
-                                                </div>
-                                                <button
-                                                    type="button"
-                                                    disabled={isOutOfStock || isProductAdding(product.id)}
-                                                    onClick={async () => {
-                                                        if (isOutOfStock) return;
-                                                        setCartActionError(null);
-                                                        try {
-                                                            await addToCart(product, {
-                                                                variantId: activeVariant?.id,
-                                                                variantLabel: displayVariant,
-                                                                unitPrice: displayPrice,
-                                                            });
-                                                            setAddedId(product.id);
-                                                            setTimeout(() => setAddedId(null), 1500);
-                                                        } catch (err) {
-                                                            setCartActionError(
-                                                                err instanceof Error
-                                                                    ? err.message
-                                                                    : 'Unable to add product to cart.'
-                                                            );
-                                                        }
-                                                    }}
-                                                    className="bg-primary-container text-on-primary hover:bg-primary text-title-sm px-5 py-2.5 rounded-full font-semibold transition-all flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed min-w-[95px]"
-                                                >
-                                                    {isProductAdding(product.id) ? (
-                                                        <CircularLoader size="xs" color="white" label="Adding to cart..." />
-                                                    ) : (
-                                                        <>
-                                                            <span className="material-symbols-outlined text-[18px]">
-                                                                {isOutOfStock ? 'block' : addedId === product.id ? 'check' : 'add'}
+                                                {product.isComingSoon ? (
+                                                    <>
+                                                        <div>
+                                                            <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#104332]/10 text-[#104332] text-xs font-bold uppercase tracking-wider">
+                                                                Coming Soon
                                                             </span>
-                                                            <span>{isOutOfStock ? 'Sold out' : addedId === product.id ? 'Added' : 'Add'}</span>
-                                                        </>
-                                                    )}
-                                                </button>
+                                                        </div>
+                                                        <Link
+                                                            to={`/product/${product.slug}`}
+                                                            className="text-primary hover:underline text-title-sm font-semibold inline-flex items-center gap-1"
+                                                        >
+                                                            <span>Preview</span>
+                                                            <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                                                        </Link>
+                                                    </>
+                                                ) : (
+                                                    <>
+                                                        <div>
+                                                            <span className="text-headline-sm font-bold text-on-surface">
+                                                                ₹{(displayPrice ?? 0).toLocaleString('en-IN')}
+                                                            </span>
+                                                            <span className="block text-label-sm text-outline">
+                                                                {product.slug === 'clumping-cat-litter-10kg'
+                                                                    ? '₹120 / kg'
+                                                                    : 'Incl. of all taxes'}
+                                                            </span>
+                                                        </div>
+                                                        <button
+                                                            type="button"
+                                                            disabled={isOutOfStock || isProductAdding(product.id)}
+                                                            onClick={async () => {
+                                                                if (isOutOfStock) return;
+                                                                setCartActionError(null);
+                                                                try {
+                                                                    await addToCart(product, {
+                                                                        variantId: activeVariant?.id,
+                                                                        variantLabel: displayVariant,
+                                                                        unitPrice: displayPrice ?? 0,
+                                                                    });
+                                                                    setAddedId(product.id);
+                                                                    setTimeout(() => setAddedId(null), 1500);
+                                                                } catch (err) {
+                                                                    setCartActionError(
+                                                                        err instanceof Error
+                                                                            ? err.message
+                                                                            : 'Unable to add product to cart.'
+                                                                    );
+                                                                }
+                                                            }}
+                                                            className="bg-primary-container text-on-primary hover:bg-primary text-title-sm px-5 py-2.5 rounded-full font-semibold transition-all flex items-center justify-center gap-1.5 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed min-w-[95px]"
+                                                        >
+                                                            {isProductAdding(product.id) ? (
+                                                                <CircularLoader size="xs" color="white" label="Adding to cart..." />
+                                                            ) : (
+                                                                <>
+                                                                    <span className="material-symbols-outlined text-[18px]">
+                                                                        {isOutOfStock ? 'block' : addedId === product.id ? 'check' : 'add'}
+                                                                    </span>
+                                                                    <span>{isOutOfStock ? 'Sold out' : addedId === product.id ? 'Added' : 'Add'}</span>
+                                                                </>
+                                                            )}
+                                                        </button>
+                                                    </>
+                                                )}
                                             </div>
                                         </article>
                                     );

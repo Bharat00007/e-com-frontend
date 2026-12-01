@@ -62,6 +62,8 @@ export interface BackendProduct {
     }>;
     isBestseller: boolean;
     isFeatured: boolean;
+    status?: 'DRAFT' | 'ACTIVE' | 'COMING_SOON' | 'ARCHIVED';
+    isPurchasable?: boolean;
     badgeLabel?: string | null;
     badge?: string | null;
     secondaryBadge?: string | null;
@@ -93,70 +95,97 @@ interface BackendCartPayload {
     totals: CartTotals;
 }
 
-function mapBackendProduct(bp: BackendProduct): Product {
-    const primaryImg = bp.images?.find((img) => img.isPrimary)?.url;
-    const firstImg = bp.images?.[0]?.url;
+export function mapBackendProduct(bp: BackendProduct): Product {
+    const sortedImages = [...(bp.images ?? [])].sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0));
+    const primaryImg = sortedImages.find((img) => img.isPrimary)?.url;
+    const firstImg = sortedImages[0]?.url;
     const defaultVariant = bp.variants?.[0];
-    const unitLabel = defaultVariant?.packSizeLabel ?? 'Standard';
+    const unitLabel = defaultVariant?.packSizeLabel ?? '';
 
+    const rawPet = bp.petCategory?.toLowerCase();
     const petCategory: PetCategory =
-        bp.petCategory?.toLowerCase() === 'dogs'
+        rawPet === 'dogs'
             ? 'dogs'
-            : bp.petCategory?.toLowerCase() === 'both'
+            : rawPet === 'cats'
+            ? 'cats'
+            : rawPet === 'both'
             ? 'both'
-            : 'cats';
+            : null;
 
     const categorySlug =
         bp.category?.slug ??
         bp.category?.name?.toLowerCase().replace(/\s+/g, '-') ??
-        'cat-litter';
+        'grooming';
     const category: ProductCategory = categorySlug.includes('groom')
         ? 'grooming'
         : categorySlug.includes('home')
         ? 'home-care'
-        : 'cat-litter';
+        : categorySlug.includes('litter')
+        ? 'cat-litter'
+        : categorySlug;
+
+    const status = bp.status ?? 'ACTIVE';
+    const isComingSoon = status === 'COMING_SOON';
+    const rawPrice = defaultVariant?.price ?? bp.price ?? null;
+    const isPurchasable = !isComingSoon && status === 'ACTIVE' && bp.isPurchasable !== false && typeof rawPrice === 'number' && rawPrice > 0;
 
     return {
         id: bp.id,
         slug: bp.slug,
         name: bp.name,
-        shortName: bp.shortName,
+        shortName: bp.shortName || bp.name,
         kicker:
             bp.kicker ??
-            (petCategory === 'cats' ? 'For Cats · Low-dust' : 'For Dogs · Natural'),
+            (isComingSoon
+                ? petCategory === 'cats'
+                    ? 'For Cats · Coming Soon'
+                    : petCategory === 'dogs'
+                    ? 'For Dogs · Coming Soon'
+                    : 'Coming Soon'
+                : petCategory === 'cats'
+                ? 'For Cats · Low-dust'
+                : 'For Dogs · Natural'),
         subtitle: bp.subtitle ?? (bp.description ? bp.description.slice(0, 100) : ''),
         description: bp.description ?? '',
         petCategory,
         category,
-        price: defaultVariant?.price ?? bp.price,
-        originalPrice: bp.originalPrice ?? undefined,
+        categorySlug,
+        categoryName: bp.category?.name ?? 'General',
+        status,
+        isComingSoon,
+        isPurchasable,
+        price: isComingSoon ? null : rawPrice,
+        originalPrice: isComingSoon ? undefined : (bp.originalPrice ?? undefined),
         unitLabel,
-        defaultVariantId: defaultVariant?.id ?? '',
-        stockQuantity: defaultVariant?.stockQuantity ?? 100,
-        badge: bp.badge ?? bp.badgeLabel ?? (bp.isBestseller ? 'Bestseller' : undefined),
-        secondaryBadge: bp.secondaryBadge ?? 'Made in India',
+        defaultVariantId: isComingSoon ? '' : (defaultVariant?.id ?? ''),
+        stockQuantity: isComingSoon ? 0 : (defaultVariant?.stockQuantity ?? 0),
+        badge: isComingSoon ? 'Coming Soon' : (bp.badge ?? bp.badgeLabel ?? (bp.isBestseller ? 'Bestseller' : undefined)),
+        secondaryBadge: isComingSoon ? (bp.secondaryBadge ?? undefined) : (bp.secondaryBadge ?? 'Made in India'),
         rating: bp.ratingAverage,
         reviewCount: bp.ratingCount,
         image: primaryImg ?? firstImg ?? '/placeholder-product.png',
-        gallery: bp.images?.map((img) => img.url) ?? [],
-        images: bp.images?.map((img) => img.url) ?? [],
-        features:
-            Array.isArray(bp.features) && bp.features.length > 0
+        gallery: sortedImages.map((img) => img.url),
+        images: sortedImages.map((img) => img.url),
+        features: isComingSoon
+            ? (Array.isArray(bp.features) ? bp.features : [])
+            : (Array.isArray(bp.features) && bp.features.length > 0
                 ? bp.features
-                : ['Natural Formula', 'Safe & Tested'],
+                : ['Natural Formula', 'Safe & Tested']),
         keyBenefits: Array.isArray(bp.benefits) ? bp.benefits : [],
         ingredients: bp.ingredients ?? '',
         usageInstructions: bp.usageInstructions ?? '',
-        variants: (bp.variants ?? []).map((v) => ({
-            id: v.id,
-            sku: v.sku ?? `SKU-${v.id.slice(-6)}`,
-            label: v.packSizeLabel,
-            price: v.price,
-            originalPrice: v.salePrice ? v.price : undefined,
-            isAvailable: v.isAvailable,
-            stockQuantity: v.stockQuantity,
-            isDefault: v.isDefault,
-        })),
+        variants: isComingSoon
+            ? []
+            : (bp.variants ?? []).map((v) => ({
+                  id: v.id,
+                  sku: v.sku ?? `SKU-${v.id.slice(-6)}`,
+                  label: v.packSizeLabel,
+                  price: v.price,
+                  originalPrice: v.salePrice ? v.price : undefined,
+                  isAvailable: v.isAvailable,
+                  stockQuantity: v.stockQuantity,
+                  isDefault: v.isDefault,
+              })),
         isBestseller: bp.isBestseller,
         isFeatured: bp.isFeatured,
         subscriptionDiscountPercent: bp.subscriptionDiscountPercent,
@@ -365,8 +394,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             setProductsLoading(true);
         }
         try {
-            const rawProducts = (await productService.getAll()) as BackendProduct[];
-            if (Array.isArray(rawProducts) && rawProducts.length > 0) {
+            const rawProducts = (await productService.getAll({ limit: '100' })) as BackendProduct[];
+            if (Array.isArray(rawProducts)) {
                 setProducts(rawProducts.map(mapBackendProduct));
                 productsLoadedRef.current = true;
             }
@@ -615,6 +644,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     const addToCart: StoreContextValue['addToCart'] = useCallback(
         async (product, options) => {
+            if (product.isComingSoon || product.isPurchasable === false || !product.price || product.price <= 0) {
+                throw new Error('This product is Coming Soon and is not yet available for purchase.');
+            }
             const chosenVariant =
                 product.variants.find((v) => v.id === options?.variantId || v.label === options?.variantLabel) ??
                 product.variants[0];

@@ -47,9 +47,11 @@ export const HomePage: React.FC = () => {
     const [newsletterInput, setNewsletterInput] = useState('');
     const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
 
-    const bestsellerCards = products.slice(0, 4);
-    const bundleLitter = products.find((p) => p.slug === 'clumping-cat-litter') ?? products[0];
-    const bundleShampoo = products.find((p) => p.slug === 'soft-silky-dog-shampoo') ?? products[1];
+    const bestsellerCards = products.filter((p) => !p.isComingSoon).slice(0, 4);
+    const comingSoonCards = products.filter((p) => p.isComingSoon);
+    const purchasableProducts = products.filter((p) => !p.isComingSoon);
+    const bundleLitter = purchasableProducts.find((p) => p.slug === 'clumping-cat-litter') ?? purchasableProducts[0];
+    const bundleShampoo = purchasableProducts.find((p) => p.slug === 'soft-silky-dog-shampoo') ?? purchasableProducts[1];
 
     const handleQuickAdd = async (productId: string) => {
         const product = products.find((p) => p.id === productId);
@@ -422,7 +424,7 @@ export const HomePage: React.FC = () => {
 
                                     <div className="flex items-center justify-between mt-6 pt-2">
                                         <span className="font-bold text-lg text-neutral-900">
-                                            ₹ {product.price.toLocaleString('en-IN')}
+                                            ₹ {(product.price ?? 0).toLocaleString('en-IN')}
                                         </span>
                                         <button
                                             type="button"
@@ -447,6 +449,78 @@ export const HomePage: React.FC = () => {
                     )}
                 </div>
             </section>
+
+            {/* BEGIN: ComingSoonSection */}
+            {comingSoonCards.length > 0 && (
+                <section className="pb-20 bg-white" data-purpose="coming-soon">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex items-center justify-between mb-8">
+                            <div>
+                                <span className="text-xs font-bold uppercase tracking-widest text-[#104332] block mb-1">
+                                    UPCOMING COLLECTION
+                                </span>
+                                <h2 className="font-heading-syne text-2xl sm:text-3xl font-bold text-neutral-900">
+                                    Coming Soon
+                                </h2>
+                            </div>
+                            <Link
+                                className="text-sm font-bold text-neutral-800 hover:text-[#104332] underline-offset-4 hover:underline"
+                                to="/shop"
+                            >
+                                View all products
+                            </Link>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            {comingSoonCards.map((product) => (
+                                <Link
+                                    key={product.id}
+                                    to={`/product/${product.slug}`}
+                                    className="border border-neutral-200 rounded-3xl p-5 flex flex-col justify-between hover:border-[#104332]/40 hover:shadow-lg transition-all group relative bg-white"
+                                >
+                                    <div>
+                                        <div className="w-full bg-[#f8f9f8] rounded-2xl h-64 flex items-center justify-center p-4 relative mb-4 overflow-hidden">
+                                            <span className="absolute top-3 left-3 bg-[#104332] text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10">
+                                                Coming Soon
+                                            </span>
+                                            <img
+                                                alt={product.name}
+                                                className="h-52 w-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-300"
+                                                decoding="async"
+                                                height={208}
+                                                loading="lazy"
+                                                src={product.image}
+                                                width={208}
+                                            />
+                                        </div>
+                                        {product.petCategory && (
+                                            <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+                                                {product.petCategory === 'cats'
+                                                    ? 'FOR CATS'
+                                                    : product.petCategory === 'dogs'
+                                                        ? 'FOR DOGS'
+                                                        : 'CATS & DOGS'}
+                                            </span>
+                                        )}
+                                        <h3 className="font-heading-syne text-base font-bold text-neutral-900 mt-1 group-hover:text-[#104332] transition-colors">
+                                            {product.name}
+                                        </h3>
+                                    </div>
+
+                                    <div className="flex items-center justify-between mt-5 pt-3 border-t border-neutral-100">
+                                        <span className="text-xs font-semibold uppercase tracking-wider text-[#104332]">
+                                            Coming Soon
+                                        </span>
+                                        <span className="text-xs font-bold text-neutral-700 group-hover:text-[#104332] inline-flex items-center gap-1">
+                                            Preview gallery <span aria-hidden="true">→</span>
+                                        </span>
+                                    </div>
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
 
             {/* BEGIN: DeepGreenLitterFeature */}
             <section className="bg-[#104332] text-white py-20" data-purpose="litter-feature" id="litter">

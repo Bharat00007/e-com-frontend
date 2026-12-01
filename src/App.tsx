@@ -1,10 +1,11 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation, Outlet } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
 import { Layout } from './components/layout/Layout';
 import { HomePage } from './pages/HomePage';
 import { PageTransitionLoader } from './components/ui/PageTransitionLoader';
 
+// Storefront pages (lazy)
 const ShopPage = lazy(() =>
   import('./pages/ShopPage').then((m) => ({ default: m.ShopPage }))
 );
@@ -41,28 +42,38 @@ const ScrollToTop: React.FC = () => {
   return null;
 };
 
+// Storefront wrapper component with consumer layout
+const StorefrontLayoutWrapper: React.FC = () => {
+  return (
+    <Layout>
+      <Suspense fallback={<PageTransitionLoader message="Loading page..." />}>
+        <Outlet />
+      </Suspense>
+    </Layout>
+  );
+};
+
 export const App: React.FC = () => {
   return (
     <StoreProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <Layout>
-          <Suspense fallback={<PageTransitionLoader message="Loading page..." />}>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/shop" element={<ShopPage />} />
-              <Route path="/product/:slug" element={<ProductDetailPage />} />
-              <Route path="/cart" element={<CartPage />} />
-              <Route path="/checkout" element={<CheckoutPage />} />
-              <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
-              <Route path="/our-story" element={<OurStoryPage />} />
-              <Route path="/wishlist" element={<WishlistPage />} />
-              <Route path="/login" element={<LoginPage />} />
-              <Route path="/account" element={<AccountPage />} />
-              <Route path="*" element={<HomePage />} />
-            </Routes>
-          </Suspense>
-        </Layout>
+        <Routes>
+          {/* Consumer Storefront Routes */}
+          <Route element={<StorefrontLayoutWrapper />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/shop" element={<ShopPage />} />
+            <Route path="/product/:slug" element={<ProductDetailPage />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
+            <Route path="/our-story" element={<OurStoryPage />} />
+            <Route path="/wishlist" element={<WishlistPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/account" element={<AccountPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Route>
+        </Routes>
       </BrowserRouter>
     </StoreProvider>
   );

@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, '.', '');
-    const proxyTarget = env.VITE_PROXY_TARGET || 'https://e-com-backend-wheat.vercel.app';
+    const proxyTarget = env.VITE_PROXY_TARGET || 'http://localhost:4000';
     const apiProxy = {
         '/api': {
             target: proxyTarget,
@@ -48,6 +48,10 @@ export default defineConfig(({ mode }) => {
                     }
                 });
             },
+        },
+        '/uploads': {
+            target: proxyTarget,
+            changeOrigin: true,
         },
     };
 
