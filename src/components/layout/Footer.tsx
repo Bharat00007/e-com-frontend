@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { STITCH_LOGO_URL } from '../../data/products';
+import { BRAND_EMBLEM_URL } from '../../data/products';
 
 export const Footer: React.FC = () => {
   return (
@@ -13,12 +13,20 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-16 border-b border-white/10">
           {/* Brand Description Col */}
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3.5 mb-6">
+            <div className="flex items-center gap-3 mb-6">
               <img
-                src={STITCH_LOGO_URL}
+                src={BRAND_EMBLEM_URL}
                 alt="The Sniff Co."
-                className="h-8 w-auto object-contain"
+                className="h-9 w-9 rounded-full object-cover shrink-0 border border-white/15"
               />
+              <span
+                style={{ fontFamily: "'Poppins', sans-serif" }}
+                className="text-white text-base sm:text-lg tracking-wider uppercase leading-none whitespace-nowrap"
+              >
+                <span className="font-medium">THE </span>
+                <span className="font-black">SNIFF</span>
+                <span className="font-medium"> CO.</span>
+              </span>
             </div>
             <p className="text-xs text-emerald-100/70 max-w-sm mb-4 leading-relaxed font-normal">
               Made for the nose that knows.

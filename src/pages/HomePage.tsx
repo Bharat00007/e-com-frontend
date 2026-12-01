@@ -118,12 +118,19 @@ export const HomePage: React.FC = () => {
                                 {/* Cat Litter Bag Mockup Card */}
                                 <div className="w-[58%] sm:w-80 max-w-[270px] bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 shadow-2xl border-2 sm:border-4 border-white/10 flex flex-col items-center">
                                     <div className="w-full bg-[#ecf7f1] rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex flex-col items-center text-center relative overflow-hidden border border-[#cfe6db]">
-                                        <div className="flex items-center gap-1 sm:gap-1.5 mb-1.5 sm:mb-2">
-                                            <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#104332] text-white text-[9px] sm:text-[10px] font-bold flex items-center justify-center">
-                                                S
-                                            </span>
-                                            <span className="text-[9px] sm:text-[10px] font-bold tracking-widest text-[#104332]">
-                                                THE SNIFF CO.
+                                        <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+                                            <img
+                                                src="/brand-emblem.jpg"
+                                                alt="The Sniff Co."
+                                                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover shrink-0"
+                                            />
+                                            <span
+                                                style={{ fontFamily: "'Poppins', sans-serif" }}
+                                                className="text-[9px] sm:text-[10px] tracking-wider text-[#104332] uppercase leading-none whitespace-nowrap"
+                                            >
+                                                <span className="font-medium">THE </span>
+                                                <span className="font-black">SNIFF</span>
+                                                <span className="font-medium"> CO.</span>
                                             </span>
                                         </div>
                                         <span className="bg-[#104332] text-[#86efac] text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider mb-1.5 sm:mb-2">
@@ -154,11 +161,18 @@ export const HomePage: React.FC = () => {
                                     <div className="w-5 sm:w-7 h-3.5 sm:h-5 bg-neutral-900 rounded-t-sm mb-0.5" />
                                     <div className="w-2.5 sm:w-3 h-3 sm:h-4 bg-neutral-300" />
                                     <div className="w-full bg-gradient-to-b from-[#2e1d0f] to-[#1a1109] rounded-xl sm:rounded-2xl p-2 sm:p-3 text-center text-white flex flex-col items-center border border-amber-900/40">
-                                        <div className="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border border-white/30 text-[7px] sm:text-[8px] flex items-center justify-center mb-1">
-                                            S
-                                        </div>
-                                        <span className="text-[7px] sm:text-[8px] font-semibold tracking-wider text-amber-200">
-                                            THE SNIFF CO.
+                                        <img
+                                            src="/brand-emblem.jpg"
+                                            alt="The Sniff Co."
+                                            className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover border border-amber-500/30 mb-1"
+                                        />
+                                        <span
+                                            style={{ fontFamily: "'Poppins', sans-serif" }}
+                                            className="text-[7px] sm:text-[8px] tracking-wider text-amber-200 uppercase leading-none whitespace-nowrap"
+                                        >
+                                            <span className="font-medium">THE </span>
+                                            <span className="font-black">SNIFF</span>
+                                            <span className="font-medium"> CO.</span>
                                         </span>
                                         <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden my-1.5 sm:my-2 border-2 border-amber-500/30">
                                             <img
@@ -630,9 +644,21 @@ export const HomePage: React.FC = () => {
                         <div className="lg:col-span-6 flex justify-center">
                             <div className="w-full max-w-md border border-neutral-200 rounded-3xl p-4 sm:p-8 bg-[#FCFCFB] flex items-center justify-center">
                                 <div className="w-full max-w-[260px] sm:w-72 bg-[#eef7f2] rounded-2xl p-4 border border-[#cfe6db] flex flex-col items-center shadow-sm">
-                                    <span className="text-[10px] font-bold tracking-widest text-[#104332] uppercase mb-1">
-                                        THE SNIFF CO.
-                                    </span>
+                                    <div className="flex items-center gap-1.5 mb-1.5">
+                                        <img
+                                            src="/brand-emblem.jpg"
+                                            alt="The Sniff Co."
+                                            className="w-5 h-5 rounded-full object-cover shrink-0"
+                                        />
+                                        <span
+                                            style={{ fontFamily: "'Poppins', sans-serif" }}
+                                            className="text-[10px] tracking-wider text-[#104332] uppercase leading-none whitespace-nowrap"
+                                        >
+                                            <span className="font-medium">THE </span>
+                                            <span className="font-black">SNIFF</span>
+                                            <span className="font-medium"> CO.</span>
+                                        </span>
+                                    </div>
                                     <span className="bg-[#104332] text-[#86efac] text-[9px] font-bold px-2 py-0.5 rounded uppercase tracking-wider mb-2">
                                         CAT LITTER
                                     </span>

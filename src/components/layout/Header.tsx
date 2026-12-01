@@ -1,7 +1,7 @@
 import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Menu, Search, User, ShoppingBag, X, Heart } from 'lucide-react';
-import { STITCH_LOGO_URL } from '../../data/products';
+import { BRAND_EMBLEM_URL } from '../../data/products';
 import { useStore } from '../../context/StoreContext';
 
 export const Header: React.FC = () => {
@@ -78,12 +78,20 @@ export const Header: React.FC = () => {
             >
               <Menu className="w-6 h-6" />
             </button>
-            <Link className="flex items-center gap-3.5 group" to="/">
+            <Link className="flex items-center gap-2.5 group" to="/">
               <img
-                src={STITCH_LOGO_URL}
+                src={BRAND_EMBLEM_URL}
                 alt="The Sniff Co."
-                className="h-9 w-auto object-contain"
+                className="h-9 w-9 rounded-full object-cover shrink-0 border border-white/15"
               />
+              <span
+                style={{ fontFamily: "'Poppins', sans-serif" }}
+                className="text-white text-base sm:text-lg tracking-wider uppercase leading-none whitespace-nowrap"
+              >
+                <span className="font-medium">THE </span>
+                <span className="font-black">SNIFF</span>
+                <span className="font-medium"> CO.</span>
+              </span>
             </Link>
           </div>
 
@@ -158,7 +166,21 @@ export const Header: React.FC = () => {
           <div className="relative w-72 max-w-[85vw] bg-[#104332] text-white h-full p-6 pt-[calc(1.5rem+env(safe-area-inset-top,0px))] pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] flex flex-col justify-between shadow-2xl">
             <div>
               <div className="flex items-center justify-between pb-6 border-b border-white/15">
-                <img src={STITCH_LOGO_URL} alt="The Sniff Co." className="h-8 w-auto" />
+                <div className="flex items-center gap-2.5">
+                  <img
+                    src={BRAND_EMBLEM_URL}
+                    alt="The Sniff Co."
+                    className="h-8 w-8 rounded-full object-cover shrink-0 border border-white/15"
+                  />
+                  <span
+                    style={{ fontFamily: "'Poppins', sans-serif" }}
+                    className="text-white text-base tracking-wider uppercase leading-none whitespace-nowrap"
+                  >
+                    <span className="font-medium">THE </span>
+                    <span className="font-black">SNIFF</span>
+                    <span className="font-medium"> CO.</span>
+                  </span>
+                </div>
                 <button
                   type="button"
                   aria-label="Close menu"

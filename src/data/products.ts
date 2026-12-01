@@ -1,7 +1,8 @@
 import { FAQItem, Testimonial } from '../types/store';
 
-export const STITCH_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuDv6QO3LiQc8q0-yxZjmw09DffH1s3wjkVo2Fjf4nq1DqUO2aoozqRXLpBix5f10X8MArwtHEnpkO0kviGR5Gx6mjU-gS0YY-7VyKwUNyCigUo8NAexydCd69bO3KBMXdwFgjgsO4SRmSJ7cVuMx6lm4sNzcMrGN1tRx7sPfeHQf6KXLYpoIhio44K7tsi1SHJxyMtbAMTWEKffd-UOoUOSJdHHTMq_fFm6UpAtdfGvG4iVOdzOCmxSfA';
+export const BRAND_EMBLEM_URL = '/brand-emblem.jpg';
+export const BRAND_WORDMARK_URL = '/brand-wordmark.png';
+export const STITCH_LOGO_URL = '/brand-wordmark.png';
 
 export const TESTIMONIALS: Testimonial[] = [
   {
