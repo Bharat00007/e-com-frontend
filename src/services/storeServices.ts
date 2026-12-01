@@ -245,6 +245,35 @@ export const orderService = {
   cancelOrder: (id: string) => apiRequest<unknown>(`/orders/${id}/cancel`, { method: 'POST' }),
 };
 
+export const adminOrderService = {
+  listOrders: () => apiRequest<unknown[]>('/admin/orders'),
+  getOrder: (id: string) => apiRequest<unknown>(`/admin/orders/${id}`),
+  updateStatus: (
+    id: string,
+    body: {
+      status: string;
+      note?: string;
+      carrier?: string;
+      trackingNumber?: string;
+      carrierTrackingUrl?: string;
+      estimatedDelivery?: string;
+      paymentStatus?: string;
+    }
+  ) =>
+    apiRequest<unknown>(`/admin/orders/${id}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+    }),
+  login: (body: { email: string; password: string }) =>
+    apiRequest<{
+      token: string;
+      admin: { id: string; fullName: string; email: string; role: string };
+    }>('/auth/admin/login', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+};
+
 let cachedPaymentConfig: { onlinePaymentsAvailable: boolean; provider: string; message: string } | null = null;
 let paymentConfigPromise: Promise<{ onlinePaymentsAvailable: boolean; provider: string; message: string }> | null = null;
 
