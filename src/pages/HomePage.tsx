@@ -75,7 +75,7 @@ export const HomePage: React.FC = () => {
     };
 
     return (
-        <div className="bg-white">
+        <div className="bg-surface">
             {/* BEGIN: HeroSection */}
             <section
                 className="bg-[#104332] text-white pt-8 pb-20 md:pb-24 overflow-hidden relative"
@@ -115,83 +115,32 @@ export const HomePage: React.FC = () => {
                             </div>
                         </div>
 
-                        {/* Right Column: Packaging Mockups */}
+                        {/* Right Column: Product Cards */}
                         <div className="lg:col-span-6 flex justify-center lg:justify-end relative w-full overflow-hidden sm:overflow-visible">
                             <div className="flex items-end justify-center gap-3 sm:gap-7 w-full max-w-md lg:max-w-none">
-                                {/* Cat Litter Bag Mockup Card */}
-                                <div className="w-[58%] sm:w-80 max-w-[270px] bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 shadow-2xl border-2 sm:border-4 border-white/10 flex flex-col items-center">
-                                    <div className="w-full bg-[#ecf7f1] rounded-xl sm:rounded-2xl p-2.5 sm:p-4 flex flex-col items-center text-center relative overflow-hidden border border-[#cfe6db]">
-                                        <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
-                                            <img
-                                                src="/brand-emblem.jpg"
-                                                alt="The Sniff Co."
-                                                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover shrink-0"
-                                            />
-                                            <span
-                                                style={{ fontFamily: "'Poppins', sans-serif" }}
-                                                className="text-[9px] sm:text-[10px] tracking-wider text-[#104332] uppercase leading-none whitespace-nowrap"
-                                            >
-                                                <span className="font-medium">THE </span>
-                                                <span className="font-black">SNIFF</span>
-                                                <span className="font-medium"> CO.</span>
-                                            </span>
-                                        </div>
-                                        <span className="bg-[#104332] text-[#86efac] text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider mb-1.5 sm:mb-2">
-                                            CAT LITTER
-                                        </span>
-                                        <div className="w-24 h-24 sm:w-36 sm:h-36 rounded-full overflow-hidden my-1 sm:my-2 border-2 sm:border-4 border-white shadow-inner bg-amber-50">
-                                            <img
-                                                alt="Clumping Cat Litter with Activated Carbon"
-                                                className="w-full h-full object-cover object-center scale-[1.15]"
-                                                decoding="async"
-                                                fetchPriority="high"
-                                                height={144}
-                                                src={catLitterProductImg}
-                                                width={144}
-                                            />
-                                        </div>
-                                        <div className="text-[10px] sm:text-[11px] font-semibold text-[#0b2e22] mt-0.5 sm:mt-1">
-                                            ACTIVATED CARBON · 5kg
-                                        </div>
-                                        <div className="w-full bg-[#104332] text-white text-[8px] sm:text-[9px] py-1 sm:py-1.5 rounded-lg mt-2 sm:mt-3 font-semibold uppercase tracking-wider">
-                                            Superior Clumping Formula
-                                        </div>
+                                {/* Cat Litter Bag Card */}
+                                <div className="w-[58%] sm:w-80 max-w-[270px] bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-2xl border-2 sm:border-4 border-white/10 flex flex-col items-center">
+                                    <div className="w-full aspect-[4/5] bg-[#f8f9f8] rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center p-2 border border-neutral-100">
+                                        <img
+                                            alt="Clumping Cat Litter with Activated Carbon"
+                                            className="w-full h-full object-contain"
+                                            decoding="async"
+                                            fetchPriority="high"
+                                            src={catLitterProductImg}
+                                        />
                                     </div>
                                 </div>
 
-                                {/* Sleek Grooming Shampoo Bottle Mockup */}
-                                <div className="w-[38%] sm:w-44 max-w-[165px] bg-white rounded-2xl sm:rounded-3xl p-2 sm:p-4 shadow-xl border-2 sm:border-4 border-white/10 flex flex-col items-center mb-2">
-                                    <div className="w-5 sm:w-7 h-3.5 sm:h-5 bg-neutral-900 rounded-t-sm mb-0.5" />
-                                    <div className="w-2.5 sm:w-3 h-3 sm:h-4 bg-neutral-300" />
-                                    <div className="w-full bg-gradient-to-b from-[#2e1d0f] to-[#1a1109] rounded-xl sm:rounded-2xl p-2 sm:p-3 text-center text-white flex flex-col items-center border border-amber-900/40">
+                                {/* Grooming Shampoo Bottle Card */}
+                                <div className="w-[38%] sm:w-44 max-w-[165px] bg-white rounded-2xl sm:rounded-3xl p-2 sm:p-3 shadow-xl border-2 sm:border-4 border-white/10 flex flex-col items-center mb-2">
+                                    <div className="w-full aspect-[3/4] bg-[#f8f9f8] rounded-xl sm:rounded-2xl overflow-hidden flex items-center justify-center p-1.5 border border-neutral-100">
                                         <img
-                                            src="/brand-emblem.jpg"
-                                            alt="The Sniff Co."
-                                            className="w-5 h-5 sm:w-6 sm:h-6 rounded-full object-cover border border-amber-500/30 mb-1"
+                                            alt="Soft & Silky Shampoo for Dogs"
+                                            className="w-full h-full object-contain"
+                                            decoding="async"
+                                            fetchPriority="high"
+                                            src={dogShampooProductImg}
                                         />
-                                        <span
-                                            style={{ fontFamily: "'Poppins', sans-serif" }}
-                                            className="text-[7px] sm:text-[8px] tracking-wider text-amber-200 uppercase leading-none whitespace-nowrap"
-                                        >
-                                            <span className="font-medium">THE </span>
-                                            <span className="font-black">SNIFF</span>
-                                            <span className="font-medium"> CO.</span>
-                                        </span>
-                                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden my-1.5 sm:my-2 border-2 border-amber-500/30">
-                                            <img
-                                                alt="Soft & Silky Shampoo for Dogs"
-                                                className="w-full h-full object-cover object-center scale-[1.15]"
-                                                decoding="async"
-                                                fetchPriority="high"
-                                                height={56}
-                                                src={dogShampooProductImg}
-                                                width={56}
-                                            />
-                                        </div>
-                                        <p className="text-[8px] sm:text-[9px] font-bold text-amber-100 uppercase tracking-tighter">
-                                            Soft &amp; Silky
-                                        </p>
-                                        <p className="text-[6.5px] sm:text-[7px] text-amber-300">Oatmeal &amp; Aloe · 200ml</p>
                                     </div>
                                 </div>
                             </div>
@@ -201,7 +150,7 @@ export const HomePage: React.FC = () => {
             </section>
 
             {/* BEGIN: BenefitsBannerStrip */}
-            <section className="border-b border-neutral-200 bg-white py-6" data-purpose="benefits-strip">
+            <section className="border-b border-neutral-200 bg-surface py-6" data-purpose="benefits-strip">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-neutral-800 text-xs sm:text-sm font-semibold">
                         <div className="flex items-center space-x-3">
@@ -233,7 +182,7 @@ export const HomePage: React.FC = () => {
             </section>
 
             {/* BEGIN: ShopByPetSection */}
-            <section className="py-16 md:py-20 bg-white" data-purpose="shop-by-pet">
+            <section className="py-16 md:py-20 bg-surface" data-purpose="shop-by-pet">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="font-heading-syne text-2xl sm:text-3xl font-bold mb-8">Shop by pet</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
@@ -323,7 +272,7 @@ export const HomePage: React.FC = () => {
             </section>
 
             {/* BEGIN: BestsellersSection */}
-            <section className="pb-20 bg-white" data-purpose="bestsellers">
+            <section className="pb-20 bg-surface" data-purpose="bestsellers">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center justify-between mb-8">
                         <h2 className="font-heading-syne text-2xl sm:text-3xl font-bold">Bestsellers</h2>
@@ -466,7 +415,7 @@ export const HomePage: React.FC = () => {
 
             {/* BEGIN: ComingSoonSection */}
             {comingSoonCards.length > 0 && (
-                <section className="pb-20 bg-white" data-purpose="coming-soon">
+                <section className="pb-20 bg-surface" data-purpose="coming-soon">
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex items-center justify-between mb-8">
                             <div>
@@ -708,7 +657,7 @@ export const HomePage: React.FC = () => {
             </section>
 
             {/* BEGIN: TestimonialsSection */}
-            <section className="py-20 bg-white" data-purpose="pet-parents-say">
+            <section className="py-20 bg-surface" data-purpose="pet-parents-say">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="font-heading-syne text-2xl sm:text-3xl font-bold mb-8">
                         Pet parents say
@@ -737,7 +686,7 @@ export const HomePage: React.FC = () => {
             </section>
 
             {/* BEGIN: InstagramGridSection */}
-            <section className="pb-20 bg-white" data-purpose="instagram-feed">
+            <section className="pb-20 bg-surface" data-purpose="instagram-feed">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center justify-between mb-8">
                         <h2 className="font-heading-syne text-2xl sm:text-3xl font-bold">
@@ -817,7 +766,7 @@ export const HomePage: React.FC = () => {
             </section>
 
             {/* BEGIN: FAQAndCrossSellSection */}
-            <section className="pb-24 bg-white" data-purpose="faq-and-bundle" id="faqs">
+            <section className="pb-24 bg-surface" data-purpose="faq-and-bundle" id="faqs">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <h2 className="font-heading-syne text-2xl sm:text-3xl font-bold mb-8">
                         Questions pet parents ask
@@ -859,10 +808,7 @@ export const HomePage: React.FC = () => {
                                             decoding="async"
                                             height={56}
                                             loading="lazy"
-                                            src={
-                                                bundleLitter?.image ??
-                                                'https://lh3.googleusercontent.com/aida-public/AB6AXuA6yzt1JQHT1Y61ujMMgxjXpJj9Vg3Ch1B6j8QRq1AU17FU15BynbggNtpnGBW0tt1blx__P1WbC_k4OQ9o-oQlFs_YU4AwKHXm6hXzSKfOSq1LVX-224cG69kZ8GH0qV1Ee5oJKbldaMgo9cIJPCneveDiFeOj5fjqU3mlJ0RwigHHZLqDKkW9EZdl665Zxqo5m2FoWFDctYwf7TBNiFkZfOlFCKepMDDadi5oetsZ'
-                                            }
+                                            src={catLitterProductImg}
                                             width={56}
                                         />
                                     </div>
@@ -885,10 +831,7 @@ export const HomePage: React.FC = () => {
                                             decoding="async"
                                             height={56}
                                             loading="lazy"
-                                            src={
-                                                bundleShampoo?.image ??
-                                                'https://lh3.googleusercontent.com/aida-public/AB6AXuDxlK7Zf26cjJJI-758lviA3RKj5B8aX4GtqowU6ug0iIDfFRr6aPWFK9MEeMjc9SzQWCEKYt7YxxPtVRntGwyyPcAwwA5Gc2e92bHoVvt6uPIfpKxnCeQXXTFi_j0xIaVVbbIcVnnCJFWRKcO-ISzzDn0DmebzWEEmRLBjkBc1y-hgVmIlmJEYBPMwbpIkkViHFoON8YS4ZqaQFY0N-VbFJpUEGk_QwdIlUhBjYzW0'
-                                            }
+                                            src={dogShampooProductImg}
                                             width={56}
                                         />
                                     </div>

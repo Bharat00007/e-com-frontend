@@ -199,7 +199,7 @@ export const ProductDetailPage: React.FC = () => {
     };
 
     return (
-        <div className="bg-white">
+        <div className="bg-surface">
             {/* Breadcrumb Navigation */}
             <nav aria-label="Breadcrumb" className="max-w-[1240px] mx-auto px-4 sm:px-6 pt-6 pb-2">
                 <ol className="flex items-center space-x-2 text-[13px] text-gray-500">
@@ -747,15 +747,10 @@ export const ProductDetailPage: React.FC = () => {
                                     </h3>
                                     <div className="space-y-4">
                                         <div className="flex items-center gap-3.5 pb-4 border-b border-gray-100">
-                                            <div className="w-14 h-14 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-center p-1 flex-shrink-0 overflow-hidden">
-                                                <img
-                                                    src={
-                                                        products.find((p) => p.slug === 'clumping-cat-litter')?.image ??
-                                                        'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/clumping-cat-litter/main-v2.jpg'
-                                                    }
-                                                    alt="Clumping Cat Litter 5 kg"
-                                                    className="w-full h-full object-contain"
-                                                />
+                                            <div className="w-14 h-14 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 flex-shrink-0">
+                                                <div className="w-7 h-10 bg-emerald-700 rounded-xs flex flex-col justify-center items-center">
+                                                    <span className="text-[5px] text-white font-bold leading-none">5KG</span>
+                                                </div>
                                             </div>
                                             <div>
                                                 <h4 className="text-sm font-semibold text-gray-900">This litter · 5 kg</h4>
@@ -763,15 +758,10 @@ export const ProductDetailPage: React.FC = () => {
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-3.5 pb-2">
-                                            <div className="w-14 h-14 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-center p-1 flex-shrink-0 overflow-hidden">
-                                                <img
-                                                    src={
-                                                        products.find((p) => p.slug === 'soft-silky-dog-shampoo')?.image ??
-                                                        'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/soft-silky-dog-shampoo/main-v2.jpg'
-                                                    }
-                                                    alt="Soft & Silky Shampoo"
-                                                    className="w-full h-full object-contain"
-                                                />
+                                            <div className="w-14 h-14 bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 flex-shrink-0">
+                                                <div className="w-5 h-10 bg-amber-800/80 rounded-sm flex flex-col items-center justify-center">
+                                                    <div className="w-2.5 h-1 bg-gray-800 -mt-1 rounded-xs" />
+                                                </div>
                                             </div>
                                             <div>
                                                 <h4 className="text-sm font-semibold text-gray-900">Soft &amp; Silky Shampoo</h4>

@@ -28,9 +28,9 @@
   --color-on-tertiary-fixed: #002115;
   --color-on-tertiary-fixed-variant: #1b503c;
 
-  --color-surface: #f9f9f7;
+  --color-surface: #fbf9f5;
   --color-surface-dim: #dadad8;
-  --color-surface-bright: #f9f9f7;
+  --color-surface-bright: #fbf9f5;
   --color-surface-container-lowest: #ffffff;
   --color-surface-container-low: #f4f4f2;
   --color-surface-container: #eeeeec;
@@ -43,7 +43,7 @@
   --color-inverse-surface: #2f3130;
   --color-inverse-on-surface: #f1f1ef;
 
-  --color-background: #f9f9f7;
+  --color-background: #fbf9f5;
   --color-on-background: #1a1c1b;
   --color-outline: #717974;
   --color-outline-variant: #c0c9c2;
