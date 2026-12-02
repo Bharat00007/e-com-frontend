@@ -16,8 +16,6 @@ export const ProductDetailPage: React.FC = () => {
         productsLoading,
         addToCart,
         customer,
-        toggleWishlist,
-        isInWishlist,
         isProductAdding,
     } = useStore();
 
@@ -248,23 +246,6 @@ export const ProductDetailPage: React.FC = () => {
                             onTouchEnd={handleTouchEnd}
                             data-purpose="product-gallery-viewport"
                         >
-                            {!product.isComingSoon && (
-                                <button
-                                    type="button"
-                                    aria-label={isInWishlist(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
-                                    onClick={() => toggleWishlist(product.id)}
-                                    className={`absolute top-4 right-4 sm:top-6 sm:right-6 z-20 w-11 h-11 rounded-full bg-white/90 backdrop-blur flex items-center justify-center transition-all shadow-sm hover:scale-110 ${isInWishlist(product.id) ? 'text-error' : 'text-neutral-500 hover:text-error'
-                                        }`}
-                                >
-                                    <span
-                                        className="material-symbols-outlined text-[24px]"
-                                        style={isInWishlist(product.id) ? { fontVariationSettings: "'FILL' 1" } : undefined}
-                                    >
-                                        favorite
-                                    </span>
-                                </button>
-                            )}
-
                             {/* Image Counter Pill */}
                             {galleryImages.length > 1 && (
                                 <span
@@ -553,30 +534,13 @@ export const ProductDetailPage: React.FC = () => {
                                     type="button"
                                     disabled={isOutOfStock || isBuyingNow}
                                     onClick={handleBuyNow}
-                                    className="sm:col-span-3 bg-white hover:bg-gray-50 border border-gray-900 text-gray-900 font-semibold py-3.5 px-4 rounded-full text-sm sm:text-base tracking-wide transition-all text-center disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5"
+                                    className="sm:col-span-5 bg-white hover:bg-gray-50 border border-gray-900 text-gray-900 font-semibold py-3.5 px-4 rounded-full text-sm sm:text-base tracking-wide transition-all text-center disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-1.5"
                                 >
                                     {isBuyingNow ? (
                                         <CircularLoader size="xs" color="currentColor" inlineText="Loading..." label="Processing Buy Now" />
                                     ) : (
                                         'Buy now'
                                     )}
-                                </button>
-                                <button
-                                    type="button"
-                                    aria-label={isInWishlist(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
-                                    onClick={() => toggleWishlist(product.id)}
-                                    className={`sm:col-span-2 flex items-center justify-center py-3.5 px-3 rounded-full border transition-all ${isInWishlist(product.id)
-                                        ? 'border-error text-error bg-error-container/20'
-                                        : 'border-gray-300 text-gray-700 hover:border-gray-500 hover:text-error'
-                                        }`}
-                                    title={isInWishlist(product.id) ? 'Saved to wishlist' : 'Add to wishlist'}
-                                >
-                                    <span
-                                        className="material-symbols-outlined text-[24px]"
-                                        style={isInWishlist(product.id) ? { fontVariationSettings: "'FILL' 1" } : undefined}
-                                    >
-                                        favorite
-                                    </span>
                                 </button>
                             </div>
                             {actionError && (

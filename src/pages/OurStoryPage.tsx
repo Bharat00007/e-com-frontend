@@ -2,16 +2,16 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 const QUARRY_IMG =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuAlkcP87xEEIVm2ThLlNHs7173Waky-QwMBEsdlBxwewhSuaV5uz9fJzhiMH1kTUevqfWawJGEX7X1500nrTdOf216KpfBo4_b56e6HJPVs7hmC1TFYJALU-qEhpZHeU8USLMSJHwsiY2CtNPmcHw7tXMGfcJnzqi_l0XWvjLoEi1KRGPLTcWWPPJrGy6YCqi2HGRwws6g8J615Rh-kLREeZNAxJHoT3fKpv_xGjJc_';
+  'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/clumping-cat-litter/main-v2.jpg';
 
 const LIFESTYLE_CAT_IMG =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuAERyYAR2rPhW2u0ZtjU4e3UE2HF_YyzkDt3uRJfaPmwCMVwEbfA_LiXZ7yU79FamI1y-S5DMwlMqphCLzLI2TlsDeG6-RBXJJf9xlWXyDzb23m4hFV1yrrls3_FUsS7mPTlT_OF0vaJeJGptd4O7-jX-c8E7P9XO9iNxqX58kmB3CWhDEOIQteMRefdAHTtz5d7Xk5G8sGiZ6bcFugEeh6zAJQZ9m-VbrU9RVNVSgH';
+  'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/clumping-cat-litter-10kg/main-v2.jpg';
 
 const CLAY_HANDS_IMG =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuBk6VzghlM80CgPImzBoq95-T_olRWv3VTJdDBZoMC_5uPEq-lfCW7Mh-F3YKEhFOiiMejh03div18Nl03JjseSGHfKZjwrwERG6BjAYIyjXbpV4X3O_Y1Q_Qphlmr-ZMGYpcOMgEWHH55jZv8fcVPD7rquL0d31whPXPeGqaiNbs2qTBnasotmJmnHi57kq2zefWWcycVheT9bmmzlTfCd3CeGsg7xhpLdHLoL_scx';
+  'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/dry-shampoo/main.png';
 
 const GOLDEN_BATH_IMG =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuAdiPVMs0CVbbjDHcrA7Mr43oTgfmfga1WTb88iBhCAZw5h1MXEspTrFWNhb3pT5COdk5k3Umya4iuvljhxtaW25l3CbURg447GkYYYNQ1TpYc6kV61llqpOkH16eEyjU2aEIvKoOioKJ_oZ6Z0MMxIx7-T_ReIGZR4Jj9N8OlUc2dSH51WCRRgBXv4CdjMNgySYP1CllFup_L0epG2kaQdNMzoA_crace3XRfAr2mx';
+  'https://pub-a819157930004994bc15a67f7d5a6909.r2.dev/products/soft-silky-dog-shampoo/main-v2.jpg';
 
 export const OurStoryPage: React.FC = () => {
   return (

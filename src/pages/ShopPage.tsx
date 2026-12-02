@@ -31,8 +31,6 @@ export const ShopPage: React.FC = () => {
         products,
         productsLoading,
         addToCart,
-        wishlist,
-        toggleWishlist,
         apiStatus,
         apiErrorMessage,
         retryConnection,
@@ -406,7 +404,6 @@ export const ShopPage: React.FC = () => {
                         ) : (
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {filteredProducts.map((product) => {
-                                    const isWishlisted = wishlist.includes(product.id);
                                     const isFirstLitter = product.slug === 'clumping-cat-litter';
                                     const activeVariant = isFirstLitter
                                         ? product.variants.find((v) => v.label === litterPackVariant) ?? product.variants[0]
@@ -422,26 +419,6 @@ export const ShopPage: React.FC = () => {
                                             key={product.id}
                                             className="bg-surface-container-lowest rounded-2xl p-4 flex flex-col justify-between shadow-sm hover:shadow-md transition-all group relative"
                                         >
-                                            <button
-                                                type="button"
-                                                aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                                                title={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                                                onClick={(e) => {
-                                                    e.preventDefault();
-                                                    e.stopPropagation();
-                                                    toggleWishlist(product.id);
-                                                }}
-                                                className={`absolute top-6 right-6 z-10 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur flex items-center justify-center transition-all shadow-xs hover:scale-110 ${isWishlisted ? 'text-error' : 'text-on-surface hover:text-error'
-                                                    }`}
-                                            >
-                                                <span
-                                                    className="material-symbols-outlined text-[20px]"
-                                                    style={isWishlisted ? { fontVariationSettings: "'FILL' 1" } : undefined}
-                                                >
-                                                    favorite
-                                                </span>
-                                            </button>
-
                                             <div className="flex flex-col">
                                                 <Link
                                                     to={`/product/${product.slug}`}

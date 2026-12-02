@@ -9,7 +9,7 @@ import {
 } from '../services/storeServices';
 import { PageTransitionLoader } from '../components/ui/PageTransitionLoader';
 
-type AccountTab = 'dashboard' | 'subscriptions' | 'orders' | 'addresses' | 'wishlist' | 'tracking';
+type AccountTab = 'dashboard' | 'subscriptions' | 'orders' | 'addresses' | 'tracking';
 
 interface ApiOrder {
   id: string;
@@ -50,11 +50,6 @@ interface ApiSubscription {
 export const AccountPage: React.FC = () => {
   const [searchParams] = useSearchParams();
   const {
-    products,
-    wishlist,
-    addToCart,
-    removeFromWishlist,
-    setIsCartDrawerOpen,
     customer,
     authLoading,
     logout,
@@ -184,7 +179,7 @@ export const AccountPage: React.FC = () => {
           </span>
           <h1 className="text-headline-md text-primary mb-2">Sign in to view your account</h1>
           <p className="text-body-md text-secondary mb-6">
-            Access your orders, saved addresses, wishlist, and Subscribe &amp; Save deliveries.
+            Access your orders, saved addresses, and Subscribe &amp; Save deliveries.
           </p>
           <Link
             to="/login"
@@ -203,8 +198,6 @@ export const AccountPage: React.FC = () => {
     .join('')
     .slice(0, 2)
     .toUpperCase();
-
-  const wishlistedProducts = products.filter((p) => wishlist.includes(p.id));
 
   const handleSubAction = async (id: string, action: 'pause' | 'resume' | 'skip' | 'cancel') => {
     try {
@@ -295,12 +288,6 @@ export const AccountPage: React.FC = () => {
                         ]
                       : []),
                     { id: 'addresses' as const, label: 'Saved Addresses', icon: 'pin_drop' },
-                    {
-                      id: 'wishlist' as const,
-                      label: 'My Wishlist',
-                      icon: 'favorite',
-                      badge: `${wishlistedProducts.length}`,
-                    },
                   ].map((item) => {
                     const active = activeTab === item.id;
                     return (
@@ -874,106 +861,6 @@ export const AccountPage: React.FC = () => {
                           </div>
                         </>
                       ) : null}
-                    </div>
-                  )}
-
-                  {activeTab === 'wishlist' && (
-                    <div className="bg-surface-container-lowest rounded-2xl p-space-lg shadow-sm">
-                      <div className="flex items-center justify-between mb-6 pb-3 border-b border-surface-container">
-                        <h2 className="text-headline-sm text-primary font-bold">
-                          Saved Pet Essentials
-                        </h2>
-                        <Link
-                          to="/wishlist"
-                          className="text-label-md font-semibold text-primary hover:underline"
-                        >
-                          View Full Wishlist Page &rarr;
-                        </Link>
-                      </div>
-
-                      {wishlistedProducts.length === 0 ? (
-                        <div className="py-12 text-center">
-                          <p className="text-body-md text-secondary mb-4">
-                            Your wishlist is currently empty.
-                          </p>
-                          <Link
-                            to="/shop"
-                            className="inline-flex items-center px-6 py-2.5 rounded-full bg-[#104332] text-white text-xs font-semibold hover:bg-[#0c3326] transition-colors"
-                          >
-                            Explore Pet Essentials
-                          </Link>
-                        </div>
-                      ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                          {wishlistedProducts.map((p) => (
-                            <div
-                              key={p.id}
-                              className="p-4 rounded-2xl bg-surface-container-low flex flex-col justify-between gap-3 border border-surface-container relative group"
-                            >
-                              <button
-                                type="button"
-                                aria-label="Remove from wishlist"
-                                onClick={() => removeFromWishlist(p.id)}
-                                className="absolute top-6 right-6 z-10 w-8 h-8 rounded-full bg-white/90 text-error hover:bg-error-container hover:text-on-error-container flex items-center justify-center transition-colors shadow-2xs"
-                              >
-                                <span
-                                  className="material-symbols-outlined text-[18px]"
-                                  style={{ fontVariationSettings: "'FILL' 1" }}
-                                >
-                                  favorite
-                                </span>
-                              </button>
-
-                              <Link to={`/product/${p.slug}`}>
-                                <img
-                                  src={p.image}
-                                  alt={p.name}
-                                  className="w-full h-36 object-contain rounded-xl bg-white p-2"
-                                />
-                              </Link>
-
-                              <div>
-                                <Link to={`/product/${p.slug}`}>
-                                  <p className="text-title-sm text-on-surface font-bold hover:text-primary transition-colors">
-                                    {p.shortName}
-                                  </p>
-                                </Link>
-                                <p className="text-xs text-secondary mt-0.5 line-clamp-1">
-                                  {p.subtitle}
-                                </p>
-                                <div className="flex items-center justify-between mt-2">
-                                  <span className="text-title-sm text-primary font-bold">
-                                    {p.isComingSoon || p.price == null
-                                      ? 'Coming Soon'
-                                      : `₹${p.price.toLocaleString('en-IN')}`}
-                                  </span>
-                                  <span className="text-[11px] text-outline">{p.unitLabel}</span>
-                                </div>
-                              </div>
-
-                              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-surface-container">
-                                <Link
-                                  to={`/product/${p.slug}`}
-                                  className="py-2 text-center rounded-full border border-surface-container-high text-xs font-semibold text-secondary hover:bg-surface-container transition-colors"
-                                >
-                                  Details
-                                </Link>
-                                <button
-                                  type="button"
-                                  onClick={async () => {
-                                    await addToCart(p);
-                                    setIsCartDrawerOpen(true);
-                                    notify(`${p.shortName} added to cart.`);
-                                  }}
-                                  className="py-2 rounded-full bg-[#104332] hover:bg-[#0c3326] text-white text-xs font-semibold transition-colors shadow-2xs"
-                                >
-                                  Add to Bag
-                                </button>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      )}
                     </div>
                   )}
                 </>

@@ -27,8 +27,6 @@ export const HomePage: React.FC = () => {
         apiStatus,
         apiErrorMessage,
         retryConnection,
-        toggleWishlist,
-        isInWishlist,
         isProductAdding,
     } = useStore();
     const [selectedCats, setSelectedCats] = useState<string>('1');
@@ -38,9 +36,21 @@ export const HomePage: React.FC = () => {
     const [newsletterInput, setNewsletterInput] = useState('');
     const [newsletterSubscribed, setNewsletterSubscribed] = useState(false);
 
-    const bestsellerCards = products.filter((p) => !p.isComingSoon).slice(0, 4);
-    const comingSoonCards = products.filter((p) => p.isComingSoon);
     const purchasableProducts = products.filter((p) => !p.isComingSoon);
+    const bestsellerCards = [...purchasableProducts]
+        .sort((a, b) => {
+            if (a.slug === 'waterless-dry-foam-shampoo') return -1;
+            if (b.slug === 'waterless-dry-foam-shampoo') return 1;
+            return 0;
+        })
+        .slice(0, 4);
+    const comingSoonCards = products
+        .filter((p) => p.isComingSoon)
+        .sort((a, b) => {
+            if (a.slug === 'dry-shampoo') return -1;
+            if (b.slug === 'dry-shampoo') return 1;
+            return 0;
+        });
     const bundleLitter = purchasableProducts.find((p) => p.slug === 'clumping-cat-litter') ?? purchasableProducts[0];
     const bundleShampoo = purchasableProducts.find((p) => p.slug === 'soft-silky-dog-shampoo') ?? purchasableProducts[1];
     const catLitterProductImg = bundleLitter?.image || DEFAULT_CAT_LITTER_R2_IMG;
@@ -327,29 +337,13 @@ export const HomePage: React.FC = () => {
                         )
                     ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                            {bestsellerCards.map((product) => (
+                            {bestsellerCards.map((product, idx) => (
                                 <div
                                     key={product.id}
-                                    className="border border-neutral-200 rounded-3xl p-5 flex flex-col justify-between hover:shadow-lg transition-shadow group relative bg-white"
+                                    className={`border border-neutral-200 rounded-3xl p-5 flex flex-col justify-between hover:shadow-lg transition-shadow group relative ${
+                                        idx === 0 ? 'bg-[#f7f4ef]' : 'bg-white'
+                                    }`}
                                 >
-                                    <button
-                                        type="button"
-                                        aria-label={isInWishlist(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            e.stopPropagation();
-                                            toggleWishlist(product.id);
-                                        }}
-                                        className={`absolute top-7 right-7 z-10 w-9 h-9 rounded-full bg-white/90 backdrop-blur flex items-center justify-center transition-all shadow-xs hover:scale-110 ${isInWishlist(product.id) ? 'text-error' : 'text-neutral-500 hover:text-error'
-                                            }`}
-                                    >
-                                        <span
-                                            className="material-symbols-outlined text-[20px]"
-                                            style={isInWishlist(product.id) ? { fontVariationSettings: "'FILL' 1" } : undefined}
-                                        >
-                                            favorite
-                                        </span>
-                                    </button>
                                     <div>
                                         <Link
                                             to={`/product/${product.slug}`}

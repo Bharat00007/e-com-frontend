@@ -1,11 +1,11 @@
 import React, { useDeferredValue, useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Menu, Search, User, ShoppingBag, X, Heart } from 'lucide-react';
+import { Menu, Search, User, ShoppingBag, X } from 'lucide-react';
 import { BRAND_EMBLEM_URL } from '../../data/products';
 import { useStore } from '../../context/StoreContext';
 
 export const Header: React.FC = () => {
-  const { products, cartCount, wishlistCount, isSearchOpen, setIsSearchOpen, setIsCartDrawerOpen } = useStore();
+  const { products, cartCount, isSearchOpen, setIsSearchOpen, setIsCartDrawerOpen } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const deferredQuery = useDeferredValue(searchQuery);
@@ -120,20 +120,6 @@ export const Header: React.FC = () => {
             >
               <Search className="w-5 h-5" strokeWidth={1.8} />
             </button>
-
-            <Link
-              aria-label="Wishlist"
-              to="/wishlist"
-              className="hover:text-white relative p-1 flex items-center transition-colors"
-              title="Saved Pet Essentials"
-            >
-              <Heart className="w-5 h-5" strokeWidth={1.8} />
-              {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-error text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center shadow-xs animate-scale-in">
-                  {wishlistCount}
-                </span>
-              )}
-            </Link>
 
             <Link
               aria-label="User Account"

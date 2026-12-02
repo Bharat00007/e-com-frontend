@@ -27,9 +27,6 @@ const OurStoryPage = lazy(() =>
 const LoginPage = lazy(() =>
   import('./pages/LoginPage').then((m) => ({ default: m.LoginPage }))
 );
-const WishlistPage = lazy(() =>
-  import('./pages/WishlistPage').then((m) => ({ default: m.WishlistPage }))
-);
 const AccountPage = lazy(() =>
   import('./pages/AccountPage').then((m) => ({ default: m.AccountPage }))
 );
@@ -68,7 +65,6 @@ export const App: React.FC = () => {
             <Route path="/checkout" element={<CheckoutPage />} />
             <Route path="/order-confirmation" element={<OrderConfirmationPage />} />
             <Route path="/our-story" element={<OurStoryPage />} />
-            <Route path="/wishlist" element={<WishlistPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/account" element={<AccountPage />} />
             <Route path="*" element={<HomePage />} />
